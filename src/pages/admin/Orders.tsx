@@ -74,6 +74,7 @@ import { getContactLedgerBalance } from "@/lib/customerLedgerBalance";
 import { useRealtimeSync } from "@/hooks/useRealtimeSync";
 import { fetchAdminOrdersLocal } from "@/db/queries/orders";
 import { shouldUseLocalData } from "@/lib/localModeHelper";
+import { formatOrderPaymentMethods } from "@/lib/orderPaymentMethods";
 
 export default function AdminOrders() {
   const [searchParams] = useSearchParams();
@@ -2036,10 +2037,8 @@ export default function AdminOrders() {
                             </div>
                           </TableCell>
                           <TableCell className="border-r border-border/60 px-2 py-1 text-xs">
-                            <span className="capitalize">
-                              {order.type === 'online' 
-                                ? (order.payment_method || order.payment_methods?.label || order.payment_methods?.type || 'Not set')
-                                : (order.payment_method || 'N/A')}
+                            <span className="capitalize whitespace-normal break-words">
+                              {formatOrderPaymentMethods(order)}
                             </span>
                           </TableCell>
                           <TableCell className="border-r border-border/60 px-2 py-1 text-xs">
@@ -2194,7 +2193,7 @@ export default function AdminOrders() {
                                       )}
                                       {order.type === 'pos' && (
                                         <span className="text-muted-foreground">
-                                          💳 Payment: {order.payment_method}
+                                          💳 Payment: {formatOrderPaymentMethods(order)}
                                         </span>
                                       )}
                                     </div>
